@@ -1,6 +1,6 @@
 Welcome to the MySQL-SysCallUDF wiki!
 # How to use mysyschar.cc ?
-## compile it:
+### Compile it:
 So first you had to compile it. Before doing this, you had to install libmysqlclient-dev. If you don't, you will not be able to use MySQL's libraries.
 
 Then just compile it with gcc like this
@@ -8,6 +8,7 @@ Then just compile it with gcc like this
 
 It is important to start the ".so" file’s name with "lib" because some versions of MySQL need it. Then you must put the ".so" file in /usr/lib/mysql/plugin/ folder.
 
+### Run MySQL:
 Finally, open mysql client, and enter: 
 `mysql> CREATE FUNCTION mysyschar RETURNS STRING SONAME libmysyschar.so;`
 
