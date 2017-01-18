@@ -19,3 +19,5 @@ To use it:
 
 And to remove it: 
 `mysql> DROP FUNCTION mysyschar`
+
+That's all :)
