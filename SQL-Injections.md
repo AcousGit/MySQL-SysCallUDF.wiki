@@ -54,6 +54,32 @@ On postgreSQL: You can raise an error by sending this kind of query:
 > `select cast('your query' as numeric)`
 Here it is important that the answer of 'you query' is a string to raised the error.
 
+### c- Finding useful data:
++ Finding the dimension for the `UNION`:
+In a query, the selected columns are indexed (1,2,3 ...). 
+For example: In `SELECT username,password FROM users;` username can be call by 1 and password by 2.
+So in the same example as in "UNION injections" part, you can use `ORDER BY` to found the dimension:
+> `1' ORDER BY nb -- `
+
+First try with nb=1 then 2, 3 ... and so on until it raises an error.
+
++ Knowing the version and which user you are:
+Use the different methods to inject version() or user().
+Example:
+> `1' UNION SELECT version(),user() -- `
+
++ Finding tables and columns information thanks to "information_schema":
+According to the MySQL documentation, information_schema is a table which: "provides information about tables in databases".
+For example you can find the name of the tables like this:
+> `SELECT table_name FROM information_schema.tables`
+
+Then you can find the name of the wanted table's columns:
+> `SELECT column_name FROM information_schema.columns WHERE table_name='chosen_table';` 
+
+Inject this kind of query to find what you want.
+
+**Warning: It works on MySQL and PostgreSQL but not on Oracle databases.**
+
  
 ## 2- Almost blind injections:
 Here, server’s answers didn’t give any data from the database back. However, it is not totally blind because you can see in the answer if the SQL query has been accepted. For example, it can be written: `Your query has been accepted` or the language of the answer changes.
