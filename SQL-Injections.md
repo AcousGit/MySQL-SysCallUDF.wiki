@@ -10,6 +10,10 @@ Shell: stagers and backdoors writen in php, jsp et asp.
 Xml: queries et payloads (there is the knowledge of SQLmap ^^).
 REM : SQLmap can use Métasploit.
 
-# Dumping databases:
+# I- Dumping databases:
+## Basic injections:
+## Error injections:
+## Almost blind injections:
+## Blind injections:
 
-# System calls:
+# II- System calls:
