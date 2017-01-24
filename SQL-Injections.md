@@ -20,7 +20,10 @@ When you enter a number (let's enter 1) the server answers:
 - `last_name=last_name1`
 
 A useful way to dump databases is to use `UNION` instruction (be careful, you had to respect output dimensions).
-For example, If you enter in the form: `1' UNION select first_name,password from users --` you get:
+For example, If you enter in the form: 
+> `1' UNION select first_name,password from users --` 
+
+you get:
 - `first_name: user1`
 - `last_name: user1_pass`
 
