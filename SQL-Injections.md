@@ -31,7 +31,7 @@ you get:
 REM: 
 + "-- " (notice the space at the end) is really important. It is use to comment SQL code. Here, we use it to avoid errors due to the rest of the default SQL query that the server sends.
 + If you don't care about the first_name field, you can inject:
-`1' UNION select NULL,password from users -- `
+`1' UNION select NULL,password from users -- `.
 
 
 ### b- Error injections:
@@ -47,14 +47,14 @@ While testing some inputs, we see that the id must be included between 1 and 5. 
 > `40' OR ascii(substring(password,1,1))>25 --  `
 
 REM:
-+ `ascii()` translate a character to his ascii code
-+ `substring` return a part of a string (`substring(string,start,size)`)
++ `ascii()` translate a character to his ascii code.
++ `substring` return a part of a string (`substring(string,start,size)`).
 
 So if the query is accepted, we know, in our example, that there is a password which start by a character whose ascii code is greater than 25. As such we can find all the password using dichotomy.
 
 NB:
-+ An ascii code is always positive. So we can use it to find the names of tables and fields. Still in the same example, we can think that there is a field called user. We inject `40' OR ascii(substring(user,1,1))>0 -- `. If this is accepted, we know that there is a field starting with a “u”. Let’s try for “s” and so on
-+ We also have access to tables differing from the default one. For example if the form looks in the Id table but that the useful information is in Users then we can inject: `1' AND ASCII(SUBSTRING((SELECT password FROM users OFFSET 0 LIMIT 1) , 1 , 1))>25 -- `
++ An ascii code is always positive. So we can use it to find the names of tables and fields. Still in the same example, we can think that there is a field called user. We inject `40' OR ascii(substring(user,1,1))>0 -- `. If this is accepted, we know that there is a field starting with a “u”. Let’s try for “s” and so on.
++ We also have access to tables differing from the default one. For example if the form looks in the Id table but that the useful information is in Users then we can inject: `1' AND ASCII(SUBSTRING((SELECT password FROM users OFFSET 0 LIMIT 1) , 1 , 1))>25 -- `.
 
 ## 3- Blind injections:
 
