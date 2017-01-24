@@ -37,14 +37,14 @@ REM:
 ### b- Error injections:
 But What to do if `UNION` injections didn't work? 
 The easiest way is to create a query which will raise an error giving us the useful data.
-This method depends a lot of the database you try to dump: Queries which can raise an error on MySQL can do nothing on PostgreSQL or Oracle databases.
+This method depends a lot of the database you try to dump: queries which can raise an error on MySQL can do nothing on PostgreSQL or Oracle databases.
 
 On MySQL: A way to raise an error is to use this kind of query: 
 
 > `SELECT floor(rand(0)*2))x FROM information_schema.tables **GROUP BY x HAVING MIN(x)** -- `
 
 You can try to change some part of the query to understand what is important.
-Here we took information_schema.tables because it need a big table to raise the error.
+Here we took information_schema.tables because it needs a big table to raise the error.
 
 Example of injection:
 > `1' UNION NULL,concat_ws(0x3a,version(),floor(rand(0)*2))x FROM information_schema.tables GROUP BY x HAVING MIN(x) -- `
