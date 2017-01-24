@@ -57,5 +57,14 @@ NB:
 + We also have access to tables differing from the default one. For example if the form looks in the Id table but that the useful information is in Users then we can inject: `1' AND ASCII(SUBSTRING((SELECT password FROM users OFFSET 0 LIMIT 1) , 1 , 1))>25 -- `.
 
 ## 3- Blind injections:
+Here you are totally blind, there is no data in the server’s answer.
+
+In this case, we had to use the period of time that the server need to answer to dump data. We can use the SLEEP instruction to play with this period.
+
+Let's take the same example as before but here whatever the input is, the server answer `OK`.
+
+We can inject `40' OR IF ( ascii(substring(password,1,1))>25, SLEEP(5), false) -- `. So if the server take 5 seconds to answer, it means that the query was accepted and that there is a password which begin with a character which has a ascii code greater than 25. We can find the entire password using dichotomy.
+
+__**Be careful:**__ It is really slow and it can easily be clouded by a disrupted network.
 
 # II- System calls:
