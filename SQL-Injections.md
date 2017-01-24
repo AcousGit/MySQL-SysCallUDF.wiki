@@ -136,6 +136,6 @@ There is a MySQL method to write in a file: `INTO DUMPFILE`
 So we can inject:
 > `-40' UNION SELECT 'message',NULL INTO DUMPFILE '/chemin/vers/fichier' -- `
 
-REM: INTO DUMPFILE will throws all the query content in the file. That is why we choose an id which doesn't exist. 
+REM: `INTO DUMPFILE` will throws all the query content in the file. That is why we choose an id which doesn't exist. 
 
 ## Backdoors:
