@@ -21,11 +21,12 @@ When you enter a number (let's enter 1) the server answers:
 
 A useful way to dump databases is to use `UNION` instruction (be careful, you had to respect output dimensions).
 For example, If you enter in the form: `1' UNION select first_name,password from users --` you get:
-`first_name: user1`
-`last_name: user1_pass`
+- `first_name: user1`
+- `last_name: user1_pass`
 
-`first_name: user2`
-`last_name: user2_pass`
+- `first_name: user2`
+- `last_name: user2_pass`
+
 REM: 
 + "-- " (notice the space at the end) is really important. It is use to comment SQL code. Here, we use it to avoid errors due to the rest of the default SQL query that the server send.
 + If you don't care about the first_name field, you can inject:
