@@ -139,7 +139,7 @@ So we can inject:
 REM: `INTO DUMPFILE` will throws all the query content in the file. That is why we choose an id which doesn't exist. 
 
 ## Backdoors:
-MySQL provide a way to extend its functionalities: the User Defined Functions (UDF). 
+MySQL provides a way to extend its functionalities: the User Defined Functions (UDF). 
 UDF are functions written in C which can be upload on MySQL clients.
 To see what it looks like download [mine](https://github.com/AcousGit/MySQL-SysCallUDF.git).
 
