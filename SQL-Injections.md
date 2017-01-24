@@ -11,9 +11,10 @@ Xml: queries et payloads (there is the knowledge of SQLmap ^^).
 REM : SQLmap can use Métasploit.
 
 # I- Dumping databases:
-## Basic injections:
-## Error injections:
-## Almost blind injections:
-## Blind injections:
+## 1- Basic injections:
+### a- UNION injections:
+### b- Error injections:
+## 2- Almost blind injections:
+## 3- Blind injections:
 
 # II- System calls:
