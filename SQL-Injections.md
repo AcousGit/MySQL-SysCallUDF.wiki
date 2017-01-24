@@ -55,7 +55,7 @@ On postgreSQL: You can raise an error by sending this kind of query:
 Here it is important that the answer of 'you query' is a string to raised the error.
 
 ### c- Finding useful data:
-+ Finding the dimension for the `UNION`:
+**Finding the dimension for the `UNION`:**
 In a query, the selected columns are indexed (1,2,3 ...). 
 For example: In `SELECT username,password FROM users;` username can be call by 1 and password by 2.
 So in the same example as in "UNION injections" part, you can use `ORDER BY` to found the dimension:
@@ -63,12 +63,12 @@ So in the same example as in "UNION injections" part, you can use `ORDER BY` to 
 
 First try with nb=1 then 2, 3 ... and so on until it raises an error.
 
-+ Knowing the version and which user you are:
+**Knowing the version and which user you are:**
 Use the different methods to inject version() or user().
 Example:
 > `1' UNION SELECT version(),user() -- `
 
-+ Finding tables and columns information thanks to "information_schema":
+**Finding tables and columns information thanks to "information_schema":**
 According to the MySQL documentation, information_schema is a table which: "provides information about tables in databases".
 For example you can find the name of the tables like this:
 > `SELECT table_name FROM information_schema.tables`
