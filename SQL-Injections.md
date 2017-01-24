@@ -52,6 +52,7 @@ Example of injection:
 On postgreSQL: You can raise an error by sending this kind of query:
 
 > `select cast('your query' as numeric)`
+
 Here it is important that the answer of 'you query' is a string to raised the error.
 
 ### c- Finding useful data:
