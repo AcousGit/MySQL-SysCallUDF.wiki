@@ -65,6 +65,6 @@ Let's take the same example as before but here whatever the input is, the server
 
 We can inject `40' OR IF ( ascii(substring(password,1,1))>25, SLEEP(5), false) -- `. So if the server take 5 seconds to answer, it means that the query was accepted and that there is a password which begin with a character which has a ascii code greater than 25. We can find the entire password using dichotomy.
 
-__**Be careful:**__ It is really slow and it can easily be clouded by a disrupted network.
+**Be careful:** It is really slow and it can easily be clouded by a disrupted network.
 
 # II- System calls:
