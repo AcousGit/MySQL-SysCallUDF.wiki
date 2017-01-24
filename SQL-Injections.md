@@ -115,3 +115,23 @@ We can inject `40' OR IF ( ascii(substring(password,1,1))>25, SLEEP(5), false) -
 **Be careful:** It is really slow and it can easily be clouded by a disrupted network.
 
 # II- System calls:
+Ok can we only dump databases through SQL Injections? Of course not, you can read system's files, write on it 
+and even execute command line.  
+Of course it depends of how the sys admin configure the database and the web application.
+
+Let's take the same example as in "UNION injections" for the next parts.
+
+## Reading:
+In SQL there is a method to read files: `LOAD_FILE()`.
+
+So we can inject:
+> `1' UNION ALL SELECT LOAD_FILE('chemin/absolue'),NULL -- `
+
+REM: 
++ UNION ALL is important here because it is used to allow duplicate. 
++ Remember, the NULL is here for the UNION dimension.
+
+## Writing:
+
+
+## Backdoors:
