@@ -6,8 +6,11 @@ SQLmap is a tool created by Bernardo Damele and Miroslav Stampa. It is coded in 
 SQLmap's organisation
 
 plugins: modules for specific DBMS.
+
 Shell: stagers and backdoors writen in php, jsp et asp.
+
 Xml: queries et payloads (there is the knowledge of SQLmap ^^).
+
 REM : SQLmap can use Métasploit.
 
 # I- Dumping databases:
