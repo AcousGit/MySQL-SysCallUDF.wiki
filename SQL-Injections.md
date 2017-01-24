@@ -139,3 +139,16 @@ So we can inject:
 REM: `INTO DUMPFILE` will throws all the query content in the file. That is why we choose an id which doesn't exist. 
 
 ## Backdoors:
+MySQL provide a way to extend its functionalities: the User Defined Functions (UDF). 
+UDF are functions written in C which can be upload on MySQL clients.
+To see what it looks like download [mine](https://github.com/AcousGit/MySQL-SysCallUDF/blob/master/Code/mysyschar.cc).
+
+So to use it, you should:
+* Found the system's version.
+* Compile it on the same kind of system as explain in the [wiki](https://github.com/AcousGit/MySQL-SysCallUDF/wiki). 
+* Write it in /usr/lib/mysql/plugin/ through SQL Injections.
+* Inject the query `CREATE FUNCTION mysyschar RETURNS STRING SONAME libmysyschar.so;` to upload the UDF.
+* Use it :) 
+
+
+  
