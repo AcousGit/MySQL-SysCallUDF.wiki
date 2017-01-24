@@ -41,7 +41,7 @@ This method depends a lot of the database you try to dump: queries which can rai
 
 On MySQL: A way to raise an error is to use this kind of query: 
 
-> `SELECT floor(rand(0)*2))x FROM information_schema.tables **GROUP BY x HAVING MIN(x)** -- `
+> `SELECT floor(rand(0)*2))x FROM information_schema.tables GROUP BY x HAVING MIN(x) -- `
 
 You can try to change some part of the query to understand what is important.
 Here we took information_schema.tables because it needs a big table to raise the error.
