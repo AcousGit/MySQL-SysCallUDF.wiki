@@ -38,7 +38,7 @@ REM:
 ### b- Error injections:
 But What to do if `UNION` injections didn't work? 
 The easiest way is to create a query which will raise an error giving us the useful data.
-This method depends a lot of the database you try to dump: queries which can raise an error on MySQL can do nothing on PostgreSQL or Oracle databases.
+This method depends a lot of the database you try to dump: for example, queries which raise an error on MySQL can raise nothing on PostgreSQL or Oracle databases.
 
 On MySQL: A way to raise an error is to use this kind of query: 
 
