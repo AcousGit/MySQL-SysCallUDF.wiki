@@ -12,6 +12,10 @@ SQLmap's organisation:
 REM : SQLmap can use Metasploit.
 
 # I- Dumping databases:
+
+For all this section, we will imagine a Web application which send SQL queries like this:
+> `SELECT last_name,first_name FROM users WHERE id=$_GET['id'];`
+
 ## 1- Basic injections:
 ### a- UNION injections:
 Here, the results of your search are directly shown in the server answers.
