@@ -1,4 +1,3 @@
-Welcome to the MySQL-SysCallUDF wiki!
 # How to use mysyschar.cc ?
 ### Compile it:
 So first you had to compile it. Before doing this, you had to install libmysqlclient-dev. If you don't, you will not be able to use MySQL's libraries.
