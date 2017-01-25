@@ -61,7 +61,7 @@ Here it is important that the answer of 'you query' is a string to raised the er
 
 ### c- Finding useful data:
 **Finding the dimension for the `UNION`:**
-In a query, the selected columns are indexed (1,2,3 ...). 
+In a query, the selected columns are indexed (1, 2, 3 ...). 
 For example: in `SELECT username,password FROM users;` username can be call by 1 and password by 2.
 So in the same example as in "UNION injections" part, you can use `ORDER BY` to found the dimension:
 > `1' ORDER BY nb -- `
