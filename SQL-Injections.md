@@ -9,7 +9,7 @@ SQLmap's organisation:
 + Shell: stagers and backdoors writen in php, jsp et asp.
 + Xml: queries et payloads (there is the knowledge of SQLmap ^^).
 
-REM : SQLmap can use Métasploit.
+REM : SQLmap can use Metasploit.
 
 # I- Dumping databases:
 ## 1- Basic injections:
